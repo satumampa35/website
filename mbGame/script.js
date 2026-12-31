@@ -18,6 +18,23 @@ let currentGame = 1;
 let player1Wins = 0;
 let player2Wins = 0;
 
+/*const tanehachiCnt = document.getElementById("tanehachiCount");
+const tanehachiButton = document.getElementById("tanehachiButton");
+
+ // 初期表示の取得
+    fetch('counter.php')
+      .then(res => res.text())
+      .then(data => tanehachiCnt.textContent = data);
+
+    // ボタン押下時の処理
+    tanehachiButton.addEventListener('click', () => {
+      fetch('counter.php', { method: 'POST' })
+        .then(res => res.text())
+        .then(data => tanehachiCnt.textContent = data);
+    });
+*/
+
+
 //盤面を表示
 function drawBoard() {
     const boardElement = document.getElementById("board");
@@ -33,6 +50,7 @@ function drawBoard() {
             //マスの作成
             const cell = document.createElement("div");
             cell.classList.add("cell");
+            
 
             //セルごとに座標を保存
             cell.dataset.x = x;
@@ -62,7 +80,7 @@ function drawBoard() {
                 if (checkWin(currentPlayer, x, y))
                 {
                     drawBoard();
-                    endGame(currentPlayer === 1 ? "1Pの勝利" : "2Pの勝利");
+                    endGame(currentPlayer === 1 ? "1Pの勝利!" : "2Pの勝利");
 
                     return;
                 }
@@ -249,9 +267,9 @@ function endGame(result)
     }
     else if (result === "2Pの勝利")
     {
-        player2Wins = ++;
+        player2Wins ++;
     }
-]    //結果を表示
+    //結果を表示
     document.getElementById("turn").textContent = result;
 
     //メニューボタンの表示

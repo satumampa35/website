@@ -11,3 +11,8 @@
     box-sizing: border-box;
     font-size: 100%;
 }
+
+body{
+	background-image: url("tanehachi.png");
+    background-size: cover;
+}
