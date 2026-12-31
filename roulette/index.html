@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>ルーレット</title>
+        <style>
+            .roulette-container 
+            {
+                position: relative;
+                width: 500px;
+                height: auto;
+                top: 20px;
+                margin: 0px;
+            }
+
+            .roulette
+            {
+                width: 100%;
+                height: auto;
+                pointer-events:none;
+            }
+
+            .arrow {
+                position: absolute;
+                width: 100px;
+                height:auto;
+                left: 50%;
+                transform: translateX(-30%) translateY(-30%) rotate(270deg);
+                z-index: 1;
+                top: -5px;
+            }
+
+            #button
+            {
+                display: inline-block;
+                padding: 0.5em 1em;
+                text-decoration: none;
+                background: #668ad8; /*ボタン色*/
+                color: #FFF;
+                border-bottom: solid 4px #627295;
+                border-radius: 3px;
+            }
+
+            #button:active 
+            {
+                /*ボタンを押したとき*/
+                transform: translateY(4px); /*下に動く*/
+                border-bottom: none; /*線を消す*/
+            }
+
+            .result
+            {
+                width : 500px;
+                height: 72px;
+                background: #cde4ff;
+                font-size: 50px;
+                text-align:center;
+
+                margin: 0px 0px 50px 0px;
+            }
+
+            .default-title 
+            {
+                width: 500px;
+                height: 72px;
+                font-size: 40px;
+                text-align: center;
+                margin: 0px 0px 50px 0px;
+            }
+
+            .main 
+            {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            h1 
+            {
+                background: linear-gradient(0.25turn, #e66465, #9198e5);
+                padding: 20px;
+                width: 500px;
+                text-align: center;
+            }
+
+            body
+            {
+                overflow: hidden;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="main">
+            <h1>ルーレット</h1>
+            <p id="result" class="default-title">ルルーレット</p>
+            <div class="roulette-container">
+                <p>
+                    <img class="arrow" src="arrow.png" alt="arrow" />
+                </p>
+                <p>
+                    <img class="roulette" src="roulette.png" id="roulette-img" alt="roulette" />
+                </p>
+            </div>
+            <p>
+                <button id="button" onclick="pushButton()">ルーレットをまわす</button>
+            </p>
+        </div>
+        <script>
+
+            let counter = 0;
+
+            let onOff = false;
+            let slowingDown = false;
+            let animationId = null;
+
+
+            const button = document.getElementById("button");
+
+            function pushButton() {
+                if (onOff === false) {
+
+                    button.textContent = "ルーレットをとめる";
+                    // 回転開始
+                    onOff = true;
+                    slowingDown = false;
+                    speed = Math.random() * 3 + 5;
+
+                    spinRoulette();
+                }
+                else {
+
+                    button.textContent = "ルーレットをまわす";
+                    // 減速開始
+                    slowingDown = true;
+                }
+            }
+
+            function spinRoulette() {
+                if (onOff === false) return;
+
+                // 角度を更新
+                counter += speed;
+
+                document.getElementById("roulette-img").style.transform =
+                    `rotate(${counter}deg)`;
+
+                // 減速処理
+                if (slowingDown === true) {
+                    speed *= 0.96;
+
+                    // 十分に遅くなったら停止
+                    if (speed < 0.1) {
+                        onOff = false;
+                        slowingDown = false;
+                        speed = 0;
+                        rouletteResult();
+                        return;
+                    }
+                }
+
+                animationId = requestAnimationFrame(spinRoulette);
+            }
+
+            function rouletteResult() {
+                let resultNo = 10 - Math.floor((counter % 360) / 36);
+                const resultElement = document.getElementById("result");
+                resultElement.textContent = resultNo;
+                resultElement.className = "result";
+
+            }
+
+        </script>
+    </body>
+</html>
