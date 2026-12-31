@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>○×ゲーム</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <!--メニュー画面-->
+        <div id="menu">
+            <h1>○×ゲーム</h1>
+            <h2>ゲーム設定</h2>
+            <p>
+                横幅:
+                <input type="number" id="widthInput" value="3" min="3" />
+            </p>
+            <p>
+                縦幅:
+                <input type="number" id="heightInput" value="3" min="3" />
+            </p>
+            <p>
+                何個揃えたら勝ち？:
+                <input type="number" id="victoryConditions" value="3" min="3" />
+                個
+            </p>
+            <button id="startButton">プレイ</button>
+        </div>
+
+        <!--ゲーム画面-->
+        <div id="game" style="display: none;">
+            <h1>○×ゲーム</h1>
+            <p id="turn">1Pのターン</p>
+            <div id="board"></div>
+            <button id="backButton" style="display: none;">
+                メニューに戻る
+            </button>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
